@@ -41,6 +41,24 @@ main{max-width:1200px;margin:0 auto;padding:12px}
 .hidden{display:none!important}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 .card h2{font-size:15px;margin:0 0 10px}
+.readme summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.readme summary::-webkit-details-marker{display:none}
+.readme summary h2{margin:0}
+.readme summary h2::before{content:"▸ ";color:var(--accent2)}
+.readme[open] summary h2::before{content:"▾ "}
+.readme[open] summary .small{display:none}
+.rd{font-size:14px;line-height:1.5;margin-top:8px}
+.rd h3{font-size:15px;color:var(--accent2);margin:18px 0 6px}
+.rd p{margin:6px 0}
+.rdt{overflow-x:auto;margin:6px 0}
+.rdt table{width:100%;border-collapse:collapse;font-size:13px}
+.rdt th,.rdt td{white-space:normal;text-align:left;vertical-align:top;position:static}
+.rdt th{background:var(--accent);color:#fff}
+.rdt td:first-child{min-width:110px}
+.rdf{background:var(--panel2);border-left:3px solid var(--accent-b);padding:8px 10px;border-radius:6px;color:var(--accent2)}
+.rdex{background:var(--panel2);border-left:3px solid var(--accent-b);padding:10px 12px;border-radius:6px}
+.rdwarn{background:#f5b83d1a;border-left:3px solid var(--warn);padding:10px 12px;border-radius:6px;margin:6px 0}
+.rd ul{padding-left:18px;margin:8px 0}.rd li{margin:4px 0}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -69,7 +87,14 @@ tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 .team .tn{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .team .sc{font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .team .tf{font-size:11px;color:var(--muted)}
-.opp-btns{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.oppbar{background:#1a0d12;border:1px solid #4a2430;border-radius:12px;padding:8px;margin:0 0 12px}
+.opphd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 6px;font-size:13px}
+.opphd b{color:#ffb3c0;text-transform:uppercase;letter-spacing:.5px}.opphd span{color:var(--muted);font-size:11px}
+.oppgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+@media (min-width:820px){.oppgrid{grid-template-columns:repeat(10,1fr)}}
+.ob{background:#2a1520;border:1px solid #4a2430;border-radius:9px;padding:11px 2px;font-weight:700;font-size:13px;color:#f3dde3}
+.ob.make{background:#123b27;border-color:#1f6b45;color:#9ff0c4}.ob.miss{background:#3a1719;border-color:#6b2427;color:#ffb3b5}.ob.bad{color:#ffc56b}
+.ob:active{transform:scale(.96)}
 .opp-btns button{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:13px;font-weight:700}
 .clockbox{text-align:center}
 .clock{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;background:#0a050c;border:1px solid var(--line);border-radius:8px;
@@ -113,6 +138,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 .lg{display:flex;gap:6px;align-items:center;width:100%;text-align:left;background:transparent;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px;border-radius:0}
 .lg:hover{background:#ffffff08}.lg .lw{flex:1}.lg .ed{color:var(--muted);font-size:14px}
 label.f select{margin-top:4px}
+tr.opprow td{color:#ffb3c0;border-top:1px dashed #4a2430}
 tr.prow{cursor:pointer} tr.prow:hover td{background:#ffffff0a}
 #lineTable td.l{white-space:normal;min-width:150px}
 td .lnum{font-weight:800;color:var(--accent2)} td .lnm{display:block;font-size:11px;color:var(--muted)}
@@ -196,6 +222,52 @@ canvas.hasph{touch-action:none;cursor:grab}canvas.hasph:active{cursor:grabbing}
 <main>
 <!-- ROSTER -->
 <section id="v-roster">
+  <details class="card readme" id="readme">
+    <summary><h2>📖 README · Τι υπολογίζει η εφαρμογή</h2><span class="muted small">πάτα για άνοιγμα</span></summary>
+    <div class="rd">
+    <p><b>Βασικά στατιστικά:</b> υπολογίζει πόντους, λεπτά, δίποντα, τρίποντα, βολές και ποσοστά τους, επιθετικά και αμυντικά ριμπάουντ, ασίστ, κλεψίματα, κοψίματα, λάθη, φάουλ, κερδισμένα φάουλ, κοψίματα που δέχτηκε, +/-, PIR, σκορ ανά περίοδο, ομαδικά φάουλ και στατιστικά πεντάδων.</p>
+    <p class="muted small">Παρακάτω αναλύονται μόνο τα προχωρημένα (advanced) στατιστικά, ατομικά και ομαδικά.</p>
+
+    <h3>1. Advanced ατομικά (παίκτη)</h3>
+    <p class="muted small">Στο Box score, στην κάρτα «Προχωρημένα στατιστικά» και στο Excel (φύλλο «Προχωρημένα»).</p>
+    <div class="rdt"><table>
+      <tr><th>Στατιστικό</th><th>Τι δείχνει</th><th>Πώς υπολογίζεται</th></tr>
+      <tr><td><b>FG%</b></td><td>Ευστοχία στα σουτ (χωρίς βολές)</td><td>(2Π + 3Π εύστοχα) ÷ (2Π + 3Π προσπάθειες)</td></tr>
+      <tr><td><b>eFG%</b></td><td>Ευστοχία όπου το τρίποντο αξίζει περισσότερο</td><td>(εύστοχα εντός πεδιάς + 0,5 × εύστοχα 3Π) ÷ προσπάθειες εντός πεδιάς</td></tr>
+      <tr><td><b>TS%</b></td><td>Πραγματική ευστοχία, μαζί με τις βολές</td><td>Πόντοι ÷ [2 × (προσπάθειες εντός πεδιάς + 0,44 × βολές)]</td></tr>
+      <tr><td><b>Game Score</b></td><td>Πόσο καλό ματς έκανε σε ένα νούμερο (NBA). Περίπου 10 = καλό, 20+ = εξαιρετικό</td><td>Πόντοι + 0,4·εύστοχα − 0,7·προσπάθειες − 0,4·άστοχες βολές + 0,7·επιθ. ριμπ. + 0,3·αμυντ. ριμπ. + κλεψίματα + 0,7·ασίστ + 0,7·κοψίματα − 0,4·φάουλ − λάθη</td></tr>
+      <tr><td><b>USG%</b></td><td>Τι ποσοστό των επιθέσεων της ομάδας «τελείωσε» ο παίκτης όσο ήταν μέσα</td><td>(προσπάθειες + 0,44·βολές + λάθη του παίκτη) ÷ (το ίδιο για όλη την ομάδα, μόνο στις φάσεις που ήταν στο γήπεδο)</td></tr>
+      <tr><td><b>AST%</b></td><td>Τι ποσοστό των καλαθιών των συμπαικτών του ήρθε από δική του ασίστ</td><td>Ασίστ ÷ εύστοχα εντός πεδιάς των συμπαικτών όσο ήταν στο γήπεδο</td></tr>
+      <tr><td><b>Ασ/Λαθ</b></td><td>Πόσο «καθαρά» μοιράζει</td><td>Ασίστ ÷ λάθη</td></tr>
+      <tr><td><b>FTr</b></td><td>Πόσο συχνά κερδίζει βολές</td><td>Βολές (προσπάθειες) ÷ προσπάθειες εντός πεδιάς</td></tr>
+      <tr><td><b>3PAr</b></td><td>Τι μέρος των σουτ του είναι τρίποντα</td><td>Προσπάθειες 3Π ÷ προσπάθειες εντός πεδιάς</td></tr>
+      <tr><td><b>Π/40', Ρ/40', Ασ/40'</b></td><td>Πόντοι, ριμπάουντ, ασίστ σαν να έπαιζε όλα τα 40 λεπτά</td><td>Στατιστικό × 40 ÷ λεπτά. Εμφανίζεται από 3 λεπτά και πάνω.</td></tr>
+      <tr><td><b>On/Off</b></td><td>Πόσο καλύτερη (+) ή χειρότερη (−) είναι η ομάδα με τον παίκτη μέσα</td><td>[(+/- με τον παίκτη μέσα ÷ λεπτά μέσα) − (+/- όταν ήταν έξω ÷ λεπτά έξω)] × 40. Από 2 λεπτά μέσα και 2 έξω.</td></tr>
+    </table></div>
+
+    <h3>2. Advanced ομαδικά (και για τις δύο ομάδες)</h3>
+    <p class="muted small">Στο Box score, στην κάρτα «Ομάδες: Ratings & Four Factors» και στο Excel (φύλλο «Ομάδες»).</p>
+    <div class="rdt"><table>
+      <tr><th>Στατιστικό</th><th>Τι δείχνει</th><th>Πώς υπολογίζεται</th></tr>
+      <tr><td><b>Κατοχές</b></td><td>Πόσες επιθέσεις είχε κάθε ομάδα (εκτίμηση)</td><td>Προσπάθειες εντός πεδιάς − επιθ. ριμπάουντ + λάθη + 0,44 × βολές. Παίρνουμε τον μέσο όρο των δύο ομάδων.</td></tr>
+      <tr><td><b>Pace</b></td><td>Πόσο γρήγορα παίχτηκε ο αγώνας</td><td>Κατοχές × 40 ÷ λεπτά που έχουν παιχτεί</td></tr>
+      <tr><td><b>Offensive Rating</b></td><td>Πόσους πόντους βάζουμε ανά 100 επιθέσεις</td><td>Πόντοι μας ÷ κατοχές × 100</td></tr>
+      <tr><td><b>Defensive Rating</b></td><td>Πόσους πόντους δεχόμαστε ανά 100 επιθέσεις</td><td>Πόντοι αντιπάλου ÷ κατοχές × 100</td></tr>
+      <tr><td><b>Net Rating</b></td><td>Η διαφορά ανά 100 κατοχές</td><td>Offensive Rating − Defensive Rating</td></tr>
+    </table></div>
+    <p><b>Four Factors (Dean Oliver)</b></p>
+    <div class="rdt"><table>
+      <tr><th>Παράγοντας</th><th>Τι δείχνει</th><th>Πώς υπολογίζεται</th></tr>
+      <tr><td><b>eFG%</b></td><td>Ευστοχία</td><td>Όπως στους παίκτες, για όλη την ομάδα</td></tr>
+      <tr><td><b>TOV%</b></td><td>Λάθη ανά κατοχή (όσο πιο χαμηλά τόσο καλύτερα)</td><td>Λάθη ÷ (προσπάθειες + 0,44 × βολές + λάθη)</td></tr>
+      <tr><td><b>ORB%</b></td><td>Τι ποσοστό των δικών μας άστοχων παίρνουμε πίσω</td><td>Επιθ. ριμπάουντ μας ÷ (επιθ. ριμπάουντ μας + αμυντ. ριμπάουντ αντιπάλου)</td></tr>
+      <tr><td><b>FT/FGA</b></td><td>Πόσους πόντους παίρνουμε από βολές</td><td>Εύστοχες βολές ÷ προσπάθειες εντός πεδιάς</td></tr>
+    </table></div>
+
+    <p class="muted small">Οι τύποι ακολουθούν τους ορισμούς του NBA, του Basketball-Reference και του Dean Oliver, απλοποιημένους όπου χρειάζεται για ερασιτεχνική καταγραφή.</p>
+    </div>
+  </details>
+
   <div class="card">
     <h2>1. Εισαγωγή ρόστερ από Excel</h2>
     <p class="muted small" style="margin-top:0">Αρχείο με 3 στήλες: <b>Επώνυμο</b> · <b>Όνομα</b> · <b>Αριθμός</b>, μία γραμμή για κάθε παίκτη. Η γραμμή επικεφαλίδων είναι προαιρετική.</p>
@@ -237,6 +309,42 @@ canvas.hasph{touch-action:none;cursor:grab}canvas.hasph:active{cursor:grabbing}
     </div>
   </div>
 
+  <div class="card">
+    <h2>📣 Εικόνα GAMEDAY</h2>
+    <p class="muted small" style="margin-top:0">Για ανακοίνωση πριν τον αγώνα. Ο αντίπαλος και το Εντός/Εκτός παίρνονται από τα «Στοιχεία αγώνα» από πάνω.</p>
+    <div class="scwrap">
+      <div class="scprev">
+        <div><div class="pthumb score"><canvas id="gdImg" aria-label="Gameday · Post"></canvas></div><button class="btn primary" id="gdDl" style="width:100%;margin-top:8px">⬇ Post (1080×1350)</button></div>
+        <div><div class="pthumb score"><canvas id="gdImgS" aria-label="Gameday · Story"></canvas></div><button class="btn primary" id="gdDlS" style="width:100%;margin-top:8px">⬇ Story (1080×1920)</button></div>
+      </div>
+      <div>
+        <div class="grid2">
+          <label class="f">Ημερομηνία αγώνα<input id="gdDate" type="date"></label>
+          <label class="f">Ώρα έναρξης<input id="gdTime" type="time"></label>
+          <label class="f">Γήπεδο<input id="gdVenue" placeholder="π.χ. Κλειστό Πανεπιστημίου" maxlength="40"></label>
+          <label class="f">Πόλη / περιοχή (προαιρετικό)<input id="gdCity" placeholder="π.χ. Πάτρα" maxlength="40"></label>
+        </div>
+        <label class="f" style="margin-top:10px">Τίτλος<input id="gdTitle" placeholder="GAMEDAY" maxlength="30"></label>
+        <div class="optlbl" style="margin-top:12px">Design</div>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="gdStyle" value="side">Κάθετη στήλη</label>
+          <label class="chip"><input type="radio" name="gdStyle" value="split">Διαγώνιο VS</label>
+        </div>
+        <div class="optlbl" style="margin-top:12px">Τι θα φαίνεται</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" data-gd="sponsor">Powered by Symetriko</label>
+          <label class="chip"><input type="checkbox" data-gd="scOppLogo">Λογότυπο αντιπάλου</label>
+        </div>
+        <div class="optlbl" style="margin-top:14px">Λογότυπο αντιπάλου</div>
+        <div class="row" style="gap:8px">
+          <label class="btn" style="cursor:pointer">⬆ Ανέβασμα λογότυπου<input type="file" id="gdOppLogoIn" accept="image/*" hidden></label>
+          <button class="btn mini hidden" id="gdOppLogoDel">Αφαίρεση</button>
+        </div>
+        <p class="muted small" id="gdOppLogoMsg" style="margin:6px 0 0"></p>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 <!-- GAME -->
@@ -259,7 +367,7 @@ canvas.hasph{touch-action:none;cursor:grab}canvas.hasph:active{cursor:grabbing}
         <div class="ha-tag" id="tagThem">AWAY</div>
         <div class="tn" id="bOpp">Αντίπαλος</div>
         <div class="sc" id="bThem">0</div>
-        <div class="opp-btns"><button data-o="1">+1</button><button data-o="2">+2</button><button data-o="3">+3</button></div>
+        <div class="tf" id="bTFo">Ομαδικά φάουλ: 0</div>
       </div>
     </div>
     <div class="bar">
@@ -267,6 +375,10 @@ canvas.hasph{touch-action:none;cursor:grab}canvas.hasph:active{cursor:grabbing}
       <button class="btn" id="undo">↶ Αναίρεση</button>
       <button class="btn" id="nextPer">Επόμενη περίοδος ⏭</button>
       <button class="btn hidden" id="otBtn">＋ Παράταση (5')</button>
+    </div>
+    <div class="oppbar">
+      <div class="opphd"><b id="oppName">Αντίπαλος</b><span>καταγραφή με ένα πάτημα, χωρίς επιλογή παίκτη</span></div>
+      <div class="oppgrid" id="oppGrid"></div>
     </div>
     <div class="gamegrid">
       <div>
@@ -304,7 +416,7 @@ canvas.hasph{touch-action:none;cursor:grab}canvas.hasph:active{cursor:grabbing}
     <div class="muted small" id="boxSub" style="margin:6px 0 10px"></div>
     <div class="scroll" id="qTable" style="margin-bottom:12px"></div>
     <div class="scroll" id="boxTable"></div>
-    <div class="small" style="margin:10px 0 6px;color:var(--accent2)">👆 Πάτα έναν παίκτη για την καρτέλα του και εικόνες για Instagram.</div>
+    <div class="small" style="margin:10px 0 6px;color:var(--accent2)">👆 Πάτα έναν παίκτη για τα στατιστικά του και, αν είναι ο MVP, την εικόνα MVP.</div>
     <p class="muted small" style="margin-bottom:0">Λεπτά = χρόνος στο γήπεδο όσο τρέχει το ρολόι. +/- = διαφορά πόντων όσο ο παίκτης ήταν στο γήπεδο.<br>
     PIR (Αξιολόγηση) = Πόντοι + Ριμπ. + Ασίστ + Κλεψ. + Κοψ. + Κερδ. φάουλ − Άστοχα σουτ − Άστοχες βολές − Λάθη − Κοψ. που δέχτηκε − Φάουλ.</p>
   </div>
@@ -338,14 +450,19 @@ canvas.hasph{touch-action:none;cursor:grab}canvas.hasph:active{cursor:grabbing}
     </div>
   </div>
   <div class="card">
+    <h2>⚖️ Ομάδες: Ratings & Four Factors</h2>
+    <div class="scroll" id="teamTable"></div>
+    <p class="muted small" id="teamNote" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
     <h2>📈 Προχωρημένα στατιστικά</h2>
     <div class="scroll" id="advTable"></div>
-    <p class="muted small" style="margin-bottom:0">Εντός πεδιάς = δίποντα + τρίποντα. eFG% = ευστοχία όπου το τρίποντο μετράει 1,5 φορά. TS% = πραγματική ευστοχία που λαμβάνει υπόψη και τις βολές. Ασ/Λαθ = ασίστ ανά λάθος.</p>
+    <p class="muted small" style="margin-bottom:0"><b>GmSc</b> (Game Score) = πόσο καλό ματς έκανε, όπως στο NBA (10 = καλό, 20+ = εξαιρετικό). <b>eFG%</b> = ευστοχία όπου το τρίποντο μετράει 1,5 φορά. <b>TS%</b> = πραγματική ευστοχία μαζί με τις βολές. <b>USG%</b> = τι ποσοστό των επιθέσεων της ομάδας τελείωσε ο παίκτης όσο ήταν μέσα. <b>AST%</b> = τι ποσοστό των καλαθιών των συμπαικτών του (όσο ήταν μέσα) ήρθε από ασίστ του. <b>FTr</b> = βολές ανά σουτ. <b>3PAr</b> = τι μέρος των σουτ του είναι τρίποντα. <b>/40'</b> = σαν να έπαιζε όλο τον αγώνα (από 3 λεπτά και πάνω). <b>On/Off</b> = πόσο καλύτερη (+) ή χειρότερη (−) είναι η ομάδα ανά 40' όταν ο παίκτης είναι μέσα σε σχέση με όταν είναι έξω.</p>
   </div>
   <div class="card">
     <h2>👥 Πεντάδες</h2>
     <div class="scroll" id="lineTable"></div>
-    <p class="muted small" style="margin-bottom:0">Λεπτά που έπαιξε μαζί κάθε σχήμα (όσο έτρεχε το ρολόι) και πόντοι υπέρ/κατά όσο ήταν στο γήπεδο.</p>
+    <p class="muted small" style="margin-bottom:0">Λεπτά που έπαιξε μαζί κάθε σχήμα (όσο έτρεχε το ρολόι) και πόντοι υπέρ/κατά όσο ήταν στο γήπεδο. Net/100 = διαφορά πόντων ανά 100 κατοχές (εμφανίζεται από 5 κατοχές και πάνω).</p>
   </div>
 </section>
 </main>
@@ -376,6 +493,28 @@ const ACTIONS2 = [
   {k:'to', l:'Λάθος', c:'bad'}, {k:'pf', l:'Φάουλ', c:'bad'}, {k:'ba', l:'Κοψ. δέχτηκε', c:'bad'},
 ];
 const LABEL = Object.fromEntries([...ACTIONS, ...ACTIONS2].map(a => [a.k, a.l]));
+// Opponent (team only, one tap each). Made shots are stored as {k:'opp', pts} like before.
+const OPP_ACTS = [
+  {k:'opp2', l:'2Π ✓', c:'make', pts:2}, {k:'opx2', l:'2Π ✗', c:'miss'},
+  {k:'opp3', l:'3Π ✓', c:'make', pts:3}, {k:'opx3', l:'3Π ✗', c:'miss'},
+  {k:'opp1', l:'Βολή ✓', c:'make', pts:1}, {k:'opx1', l:'Βολή ✗', c:'miss'},
+  {k:'opor', l:'Επ. ριμπ.'}, {k:'opdr', l:'Αμ. ριμπ.'}, {k:'opto', l:'Λάθος', c:'bad'}, {k:'oppf', l:'Φάουλ', c:'bad'},
+];
+const OLABEL = Object.fromEntries(OPP_ACTS.map(a => [a.k, a.l]));
+const isOpp = e => e.k.startsWith('op');
+const oppActOf = e => e.k === 'opp' ? 'opp' + e.pts : e.k;
+const evText = e => isOpp(e) ? `${S.game.opp || 'Αντίπαλος'} — ${OLABEL[oppActOf(e)]}` : `${pName(player(e.p))} — ${LABEL[e.k]}`;
+function oppStats() {
+  const o = {pts:0,'2m':0,'2a':0,'3m':0,'3a':0,'1m':0,'1a':0,or:0,dr:0,to:0,pf:0, n:0, extra:0};
+  for (const e of S.game.events) {
+    if (!isOpp(e)) continue; o.n++;
+    if (e.k === 'opp') { const n = e.pts; o[n + 'm']++; o[n + 'a']++; o.pts += n; continue; }
+    o.extra++;
+    if (e.k.startsWith('opx')) o[e.k[3] + 'a']++;
+    else o[{opor:'or', opdr:'dr', opto:'to', oppf:'pf'}[e.k]]++;
+  }
+  return o;
+}
 const SHOTS = ['2m','2x','3m','3x','1m','1x'];
 
 // Today's date from the device clock, in local time (toISOString would give the UTC date)
@@ -547,6 +686,7 @@ $('#tplBtn').onclick = () => {
 
 /* ---------- roster view ---------- */
 function renderRoster() {
+  setTimeout(renderGameday, 0);
   const g = S.game;
   $('#rosterCount').textContent = S.roster.length ? `(${S.roster.length} παίκτες)` : '';
   $('#rosterTable').innerHTML = S.roster.length
@@ -556,7 +696,7 @@ function renderRoster() {
   $('#sOpp').value = g.opp; $('#sDate').value = g.date;
   $('#haSwitch').classList.toggle('away', !g.home); $('#haSwitch').setAttribute('aria-checked', String(!g.home));
 }
-$('#sOpp').oninput = e => { S.game.opp = e.target.value; save(); };
+$('#sOpp').oninput = e => { S.game.opp = e.target.value; save(); clearTimeout(gdT); gdT = setTimeout(renderGameday, 200); };
 $('#sDate').oninput = e => { S.game.date = e.target.value; save(); };
 $('#haSwitch').onclick = e => {
   const b = e.target.closest('[data-ha]');
@@ -587,6 +727,9 @@ function renderBoard() {
   $('#otBtn').classList.toggle('hidden', g.per < g.nPer);
   $('#bUs').textContent = us; $('#bThem').textContent = them;
   const tf = g.events.filter(e => e.k === 'pf' && e.per === g.per).length;
+  const tfo = g.events.filter(e => e.k === 'oppf' && e.per === g.per).length;
+  $('#bTFo').textContent = 'Ομαδικά φάουλ: ' + tfo; $('#bTFo').style.color = tfo >= 4 ? 'var(--warn)' : '';
+  $('#oppName').textContent = g.opp || 'Αντίπαλος';
   $('#bTF').textContent = 'Ομαδικά φάουλ: ' + tf; $('#bTF').style.color = tf >= 4 ? 'var(--warn)' : '';
   $('#per').textContent = perName(g.per);
   renderClock();
@@ -631,7 +774,7 @@ function renderLog() {
   $('#log').innerHTML = `<div class="loghd"><span>Φάσεις (${all.length}) · πάτα μία για διόρθωση</span>${
       all.length > 10 ? `<button class="linkbtn" id="logToggle">${logAll ? 'Λιγότερες' : 'Όλες'}</button>` : ''}</div>` +
     (ev.length ? ev.map(e => {
-      const who = e.k === 'opp' ? `${esc(S.game.opp || 'Αντίπαλος')} +${e.pts}` : `${esc(pName(player(e.p)))} — ${esc(LABEL[e.k])}`;
+      const who = isOpp(e) ? `<span style="color:#ffb3c0">${esc(evText(e))}</span>` : esc(evText(e));
       return `<button class="lg" data-ev="${e.id}"><span class="tm">${perShort(e.per)} ${fmtClock(e.clock)}</span><span class="lw">${who}</span><span class="ed">✎</span></button>`;
     }).join('') : '<div class="muted small" style="padding:6px 0">Καμία καταγραφή ακόμα.</div>');
 }
@@ -644,13 +787,14 @@ function editEvent(id) {
   const g = S.game, e = g.events.find(x => x.id === id); if (!e) return;
   const when = `<p class="muted small" style="margin:4px 0 12px">${perName(e.per)} · ${fmtClock(e.clock)}</p>`;
   const del = `<button class="btn danger" id="evDel" style="width:100%;margin-top:14px">🗑 Διαγραφή φάσης</button>`;
-  const body = e.k === 'opp'
-    ? `<b>Πόντοι αντιπάλου</b>${when}<label class="f">Πόντοι<select id="evPts">${[1,2,3].map(n => `<option value="${n}" ${n === e.pts ? 'selected' : ''}>+${n}</option>`).join('')}</select></label>`
+  const body = isOpp(e)
+    ? `<b>Φάση αντιπάλου</b>${when}<label class="f">Ενέργεια<select id="evO">${OPP_ACTS.map(a => `<option value="${a.k}" ${a.k === oppActOf(e) ? 'selected' : ''}>${a.l}</option>`).join('')}</select></label>`
     : `<b>Διόρθωση φάσης</b>${when}
        <label class="f">Παίκτης<select id="evP">${S.roster.map(p => `<option value="${p.id}" ${p.id === e.p ? 'selected' : ''}>#${esc(p.num)} ${esc(p.last)} ${esc(p.first)}</option>`).join('')}</select></label>
        <label class="f" style="margin-top:10px">Ενέργεια<select id="evK">${[...ACTIONS, ...ACTIONS2].map(a => `<option value="${a.k}" ${a.k === e.k ? 'selected' : ''}>${a.l}</option>`).join('')}</select></label>`;
   ask(body + del, 'Αποθήκευση', () => {
-    if (e.k === 'opp') e.pts = +$('#evPts').value; else { e.p = $('#evP').value; e.k = $('#evK').value; }
+    if (isOpp(e)) { const a = OPP_ACTS.find(x => x.k === $('#evO').value); if (a.pts) { e.k = 'opp'; e.pts = a.pts; } else { e.k = a.k; delete e.pts; } }
+    else { e.p = $('#evP').value; e.k = $('#evK').value; }
     save(true); renderAll(); toast('✓ Η φάση διορθώθηκε');
   });
   $('#evDel').onclick = () => {
@@ -685,16 +829,24 @@ document.querySelector('.acts').addEventListener('click', e => {
   if (sel) return record(k, sel);
   pend = pend === k ? null : k; renderActions();
 });
-document.querySelector('.opp-btns').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return; const g = S.game;
-  g.events.push({ id: ++g.seq, k: 'opp', pts: +b.dataset.o, per: g.per, clock: Math.ceil(g.secLeft), on: [...g.on] });
-  save(); renderBoard(); renderPlayers(); renderLog(); toast(`${g.opp || 'Αντίπαλος'} +${b.dataset.o}`);
+$('#oppGrid').innerHTML = OPP_ACTS.map(a => `<button class="ob ${a.c || ''}" data-op="${a.k}">${a.l}</button>`).join('');
+$('#oppGrid').onclick = e => {
+  const b = e.target.closest('[data-op]'); if (!b) return;
+  if (subMode) { toast('Κλείσε πρώτα τις «Αλλαγές»'); return; }
+  const g = S.game, a = OPP_ACTS.find(x => x.k === b.dataset.op);
+  const ev = { id: ++g.seq, per: g.per, clock: Math.ceil(g.secLeft), on: [...g.on] };
+  if (a.pts) Object.assign(ev, { k: 'opp', pts: a.pts }); else ev.k = a.k;
+  g.events.push(ev); save();
+  toast(`${g.opp || 'Αντίπαλος'}: ${a.l}`);
+  if (a.k === 'oppf' && g.events.filter(x => x.k === 'oppf' && x.per === g.per).length === 4)
+    setTimeout(() => toast('ℹ Ο αντίπαλος έχει 4 ομαδικά φάουλ — από το επόμενο, βολές για εμάς'), 1900);
+  renderBoard(); renderPlayers(); renderLog();
 };
 $('#subBtn').onclick = () => { subMode = !subMode; sel = pend = null; renderBoard(); renderPlayers(); renderActions(); };
 $('#undo').onclick = () => {
   const e = S.game.events.pop(); if (!e) return toast('Τίποτα για αναίρεση');
   save(); renderBoard(); renderPlayers(); renderLog();
-  toast('Αναιρέθηκε: ' + (e.k === 'opp' ? `αντίπαλος +${e.pts}` : `${pName(player(e.p))} ${LABEL[e.k]}`));
+  toast('Αναιρέθηκε: ' + evText(e));
 };
 function goPeriod(np) {
   const g = S.game; advance(); g.running = false; lastTs = null; g.per = np;
@@ -781,8 +933,8 @@ function renderBox() {
     pm == null ? '' : signed(pm), `<b>${s.pir}</b>`];
   $('#boxTable').innerHTML = `<table><tr>${BOX_HDR.map((h, i) => `<th class="${i === 1 ? 'l' : ''}">${h}</th>`).join('')}</tr>` +
     rows.map(r => tr(line(esc(r.p.num), esc(r.p.last + ' ' + r.p.first) + (S.game.mvp === r.p.id ? ' <span class="mvptag">⭐ MVP</span>' : ''), r.sec, r.s, r.s.pm), 'prow', r.p.id)).join('') +
-    tr(line('', 'ΣΥΝΟΛΟ', null, tot, null), 'tot') + '</table>';
-  renderAdv(); renderLineups(); renderScoreImg();
+    tr(line('', 'ΣΥΝΟΛΟ', null, tot, null), 'tot') + oppRowHtml() + '</table>';
+  renderAdv(); renderLineups(); renderTeams(); renderScoreImg();
 }
 const fmtDate = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : (d || ''); };
 function boxAoa() {
@@ -797,21 +949,25 @@ function boxAoa() {
     ['#','Επώνυμο Όνομα','Λεπτά','Πόντοι','2Π εύστ.','2Π προσπ.','2Π%','3Π εύστ.','3Π προσπ.','3Π%','Βολές εύστ.','Βολές προσπ.','Β%',
      'Επ.Ρ','Αμ.Ρ','Σύν.Ρ','Ασίστ','Κλεψίματα','Κοψίματα','Κερδ. φάουλ','Λάθη','Φάουλ','Κοψ. δέχτηκε','+/-','PIR'],
     ...rows.map(r => line(isNaN(+r.p.num) || r.p.num === '' ? r.p.num : +r.p.num, `${r.p.last} ${r.p.first}`, Math.round(r.sec / 6) / 10, r.s, r.s.pm)),
-    line('', 'ΣΥΝΟΛΟ', '', tot, '')
+    line('', 'ΣΥΝΟΛΟ', '', tot, ''),
+    (o => ['', (g.opp || 'Αντίπαλος') + ' (ομάδα)', '', o.pts, o['2m'], o['2a'], n(o['2m'], o['2a']), o['3m'], o['3a'], n(o['3m'], o['3a']),
+      o['1m'], o['1a'], n(o['1m'], o['1a']), o.or, o.dr, o.or + o.dr, '', '', '', '', o.to, o.pf, '', '', ''])(oppStats())
   ];
 }
 $('#xlsBtn').onclick = () => {
   const g = S.game, wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet(boxAoa()); ws['!cols'] = [{wch:16},{wch:24}, ...Array(23).fill({wch:9})];
   XLSX.utils.book_append_sheet(wb, ws, 'Box score');
-  const pbp = [['Περίοδος','Ρολόι','Παίκτης','Ενέργεια']].concat(g.events.map(e => e.k === 'opp'
-    ? [perShort(e.per), fmtClock(e.clock), g.opp || 'Αντίπαλος', `+${e.pts}`]
+  const pbp = [['Περίοδος','Ρολόι','Παίκτης / ομάδα','Ενέργεια']].concat(g.events.map(e => isOpp(e)
+    ? [perShort(e.per), fmtClock(e.clock), g.opp || 'Αντίπαλος', OLABEL[oppActOf(e)]]
     : [perShort(e.per), fmtClock(e.clock), pName(player(e.p)), LABEL[e.k]]));
   const ws2 = XLSX.utils.aoa_to_sheet(pbp); ws2['!cols'] = [{wch:9},{wch:8},{wch:24},{wch:14}];
   XLSX.utils.book_append_sheet(wb, ws2, 'Play-by-play');
-  const ws3 = XLSX.utils.aoa_to_sheet(advAoa()); ws3['!cols'] = [{wch:5},{wch:24}, ...Array(8).fill({wch:11})];
+  const ws5 = XLSX.utils.aoa_to_sheet(teamAoa()); ws5['!cols'] = [{wch:42},{wch:16},{wch:16}];
+  XLSX.utils.book_append_sheet(wb, ws5, 'Ομάδες');
+  const ws3 = XLSX.utils.aoa_to_sheet(advAoa()); ws3['!cols'] = [{wch:5},{wch:24}, ...Array(15).fill({wch:11})];
   XLSX.utils.book_append_sheet(wb, ws3, 'Προχωρημένα');
-  const ws4 = XLSX.utils.aoa_to_sheet(lineAoa()); ws4['!cols'] = [{wch:16},{wch:60}, ...Array(5).fill({wch:10})];
+  const ws4 = XLSX.utils.aoa_to_sheet(lineAoa()); ws4['!cols'] = [{wch:16},{wch:60}, ...Array(6).fill({wch:10})];
   XLSX.utils.book_append_sheet(wb, ws4, 'Πεντάδες');
   saveXlsx(wb, `Agonas ${safeName(g.date)} ${safeName(g.opp || '')}`.trim() + '.xlsx');
 };
@@ -924,20 +1080,119 @@ function adv(s) {
 }
 const pctF = v => v == null ? '–' : (Math.round(v * 10) / 10).toFixed(1) + '%';
 const atF = s => s.to ? (s.as / s.to).toFixed(2) : (s.as ? s.as + ':0' : '–');
+// game time played so far (minutes)
+function elapsedMin() {
+  const g = S.game; let s = 0;
+  for (let i = 1; i < g.per; i++) s += (i <= g.nPer ? g.perLen : g.otLen) * 60;
+  s += (g.per <= g.nPer ? g.perLen : g.otLen) * 60 - g.secLeft;
+  return s / 60;
+}
+// per-player advanced numbers (uses who was on court at every play)
+function playerAdv() {
+  const g = S.game, { st, us, them } = stats(), total = elapsedMin(), R = {};
+  S.roster.forEach(p => R[p.id] = { tmUse: 0, tmFgmOth: 0 });
+  for (const e of g.events) {
+    if (isOpp(e)) continue;
+    const use = ['2m', '2x', '3m', '3x', 'to'].includes(e.k) ? 1 : (e.k === '1m' || e.k === '1x') ? 0.44 : 0;
+    const fgm = e.k === '2m' || e.k === '3m';
+    for (const id in R) {
+      if (!((e.on || []).includes(id) || e.p === id)) continue;
+      R[id].tmUse += use; if (fgm && e.p !== id) R[id].tmFgmOth++;
+    }
+  }
+  const out = {};
+  S.roster.forEach(p => {
+    const s = st[p.id], a = adv(s), min = (g.secs[p.id] || 0) / 60, fta = s['1a'];
+    const usePl = a.fga + 0.44 * fta + s.to;
+    const offMin = total - min, offNet = (us - them) - s.pm;
+    out[p.id] = {
+      gmsc: s.pts + 0.4 * a.fgm - 0.7 * a.fga - 0.4 * (fta - s['1m']) + 0.7 * s.or + 0.3 * s.dr + s.st + 0.7 * s.as + 0.7 * s.bl - 0.4 * s.pf - s.to,
+      usg: R[p.id].tmUse ? usePl / R[p.id].tmUse * 100 : null,
+      astp: R[p.id].tmFgmOth ? s.as / R[p.id].tmFgmOth * 100 : null,
+      ftr: a.fga ? fta / a.fga : null, par3: a.fga ? s['3a'] / a.fga : null,
+      p40: min >= 3 ? s.pts * 40 / min : null, r40: min >= 3 ? (s.or + s.dr) * 40 / min : null, a40: min >= 3 ? s.as * 40 / min : null,
+      onoff: min >= 2 && offMin >= 2 ? (s.pm / min - offNet / offMin) * 40 : null,
+    };
+  });
+  return out;
+}
+const f1 = v => v == null ? '–' : (Math.round(v * 10) / 10).toFixed(1);
+const f2 = v => v == null ? '–' : v.toFixed(2);
+const sgn1 = v => v == null ? '–' : (v > 0 ? '+' : '') + f1(v);
+const ADV_HDR = ['#', 'Παίκτης', 'Λεπτά', 'GmSc', 'Εντός πεδ.', 'FG%', 'eFG%', 'TS%', 'USG%', 'AST%', 'Ασ/Λαθ', 'FTr', '3PAr', 'Π/40\'', 'Ρ/40\'', 'Ασ/40\'', 'On/Off'];
 function renderAdv() {
-  const { rows, tot } = boxRows();
-  const line = (num, name, sec, s, pid, cls) => { const a = adv(s);
+  const { rows, tot } = boxRows(), X = playerAdv();
+  const line = (num, name, sec, s, x, pid, cls) => { const a = adv(s);
+    const oo = x && x.onoff != null ? `<span style="color:${x.onoff > 0 ? 'var(--good)' : x.onoff < 0 ? '#ff8d90' : 'inherit'};font-weight:800">${sgn1(x.onoff)}</span>` : '–';
     return `<tr class="${cls}" ${pid ? `data-pid="${pid}"` : ''}><td>${num}</td><td class="l">${name}</td><td>${sec == null ? '' : fmtMin(sec)}</td>
-      <td>${a.fgm}/${a.fga}</td><td>${pctF(a.fg)}</td><td><b>${pctF(a.efg)}</b></td><td><b>${pctF(a.ts)}</b></td><td>${atF(s)}</td></tr>`; };
-  $('#advTable').innerHTML = `<table><tr><th>#</th><th class="l">Παίκτης</th><th>Λεπτά</th><th>Εντός πεδ.</th><th>FG%</th><th>eFG%</th><th>TS%</th><th>Ασ/Λαθ</th></tr>` +
-    rows.map(r => line(esc(r.p.num), esc(r.p.last + ' ' + r.p.first), r.sec, r.s, r.p.id, 'prow')).join('') +
-    line('', 'ΣΥΝΟΛΟ', null, tot, null, 'tot') + '</table>';
+      <td><b>${x ? f1(x.gmsc) : ''}</b></td><td>${a.fgm}/${a.fga}</td><td>${pctF(a.fg)}</td><td><b>${pctF(a.efg)}</b></td><td><b>${pctF(a.ts)}</b></td>
+      <td>${x ? pctF(x.usg) : ''}</td><td>${x ? pctF(x.astp) : ''}</td><td>${atF(s)}</td>
+      <td>${x ? f2(x.ftr) : f2(a.fga ? s['1a'] / a.fga : null)}</td><td>${x ? f2(x.par3) : f2(a.fga ? s['3a'] / a.fga : null)}</td>
+      <td>${x ? f1(x.p40) : ''}</td><td>${x ? f1(x.r40) : ''}</td><td>${x ? f1(x.a40) : ''}</td><td>${x ? oo : ''}</td></tr>`; };
+  $('#advTable').innerHTML = `<table><tr>${ADV_HDR.map((t, i) => `<th class="${i === 1 ? 'l' : ''}">${t}</th>`).join('')}</tr>` +
+    rows.map(r => line(esc(r.p.num), esc(r.p.last + ' ' + r.p.first), r.sec, r.s, X[r.p.id], r.p.id, 'prow')).join('') +
+    line('', 'ΣΥΝΟΛΟ', null, tot, null, null, 'tot') + '</table>';
 }
 function advAoa() {
-  const { rows, tot } = boxRows(), r1 = v => v == null ? '' : Math.round(v * 10) / 10;
-  const line = (num, name, s) => { const a = adv(s); return [num, name, a.fgm, a.fga, r1(a.fg), r1(a.efg), r1(a.ts), s.to ? Math.round(s.as / s.to * 100) / 100 : '']; };
-  return [['#', 'Επώνυμο Όνομα', 'Εντός πεδ. εύστ.', 'Εντός πεδ. προσπ.', 'FG%', 'eFG%', 'TS%', 'Ασίστ/Λάθη'],
-    ...rows.map(r => line(r.p.num, `${r.p.last} ${r.p.first}`, r.s)), line('', 'ΣΥΝΟΛΟ', tot)];
+  const { rows, tot } = boxRows(), X = playerAdv(), r1 = v => v == null ? '' : Math.round(v * 10) / 10, r2 = v => v == null ? '' : Math.round(v * 100) / 100;
+  const line = (num, name, s, x) => { const a = adv(s); return [num, name, x ? r1(x.gmsc) : '', a.fgm, a.fga, r1(a.fg), r1(a.efg), r1(a.ts),
+    x ? r1(x.usg) : '', x ? r1(x.astp) : '', s.to ? Math.round(s.as / s.to * 100) / 100 : '', x ? r2(x.ftr) : '', x ? r2(x.par3) : '',
+    x ? r1(x.p40) : '', x ? r1(x.r40) : '', x ? r1(x.a40) : '', x ? r1(x.onoff) : '']; };
+  return [['#', 'Επώνυμο Όνομα', 'Game Score', 'Εντός πεδ. εύστ.', 'Εντός πεδ. προσπ.', 'FG%', 'eFG%', 'TS%', 'USG%', 'AST%', 'Ασίστ/Λάθη', 'FTr', '3PAr', 'Πόντοι/40\'', 'Ριμπ./40\'', 'Ασίστ/40\'', 'On/Off (ανά 40\')'],
+    ...rows.map(r => line(r.p.num, `${r.p.last} ${r.p.first}`, r.s, X[r.p.id])), line('', 'ΣΥΝΟΛΟ', tot, null)];
+}
+
+/* ---------- team analytics (both teams) ---------- */
+function teamCalc() {
+  const { st, us, them } = stats(), o = oppStats(), t = blankStat();
+  S.roster.forEach(p => Object.keys(t).forEach(k => t[k] += st[p.id][k]));
+  const fga = s => s['2a'] + s['3a'], fgm = s => s['2m'] + s['3m'];
+  const poss = s => fga(s) - s.or + s.to + 0.44 * s['1a'];
+  const pU = poss(t), pO = poss(o), full = o.extra > 0, P = full ? (pU + pO) / 2 : pU, mins = elapsedMin();
+  const ff = (s, oppDr) => {
+    const fa = fga(s), tp = fa + 0.44 * s['1a'] + s.to;
+    return { efg: fa ? (fgm(s) + 0.5 * s['3m']) / fa * 100 : null, tov: tp ? s.to / tp * 100 : null,
+      orb: (s.or + oppDr) ? s.or / (s.or + oppDr) * 100 : null, ftr: fa ? s['1m'] / fa : null,
+      fg: fa ? fgm(s) / fa * 100 : null, p3: s['3a'] ? s['3m'] / s['3a'] * 100 : null, ft: s['1a'] ? s['1m'] / s['1a'] * 100 : null };
+  };
+  return { t, o, us, them, P, full, mins, pace: mins > 0.5 && P ? P * 40 / mins : null,
+    ortg: P >= 1 ? us / P * 100 : null, drtg: P >= 1 ? them / P * 100 : null, ffU: ff(t, o.dr), ffO: ff(o, t.dr) };
+}
+function teamRows() {
+  const c = teamCalc(), U = c.ffU, O = c.ffO;
+  const net = c.ortg != null && c.drtg != null ? c.ortg - c.drtg : null;
+  return { c, rows: [
+    ['Πόντοι', c.us, c.them],
+    ['Κατοχές (εκτίμηση)', f1(c.P), f1(c.P)],
+    ['Pace (κατοχές / 40\')', f1(c.pace), f1(c.pace)],
+    ['Offensive Rating (πόντοι / 100 κατοχές)', f1(c.ortg), f1(c.drtg)],
+    ['Net Rating', sgn1(net), sgn1(net == null ? null : -net)],
+    ['— Four Factors —', '', ''],
+    ['eFG% (ευστοχία)', pctF(U.efg), pctF(O.efg)],
+    ['TOV% (λάθη ανά κατοχή)', pctF(U.tov), pctF(O.tov)],
+    ['ORB% (επιθετικά ριμπάουντ)', pctF(U.orb), pctF(O.orb)],
+    ['FT/FGA (βολές)', f2(U.ftr), f2(O.ftr)],
+    ['— Βασικά —', '', ''],
+    ['FG%', pctF(U.fg), pctF(O.fg)], ['3Π%', pctF(U.p3), pctF(O.p3)], ['Βολές %', pctF(U.ft), pctF(O.ft)],
+    ['Ριμπάουντ (Επ. + Αμ.)', `${c.t.or + c.t.dr} (${c.t.or}+${c.t.dr})`, `${c.o.or + c.o.dr} (${c.o.or}+${c.o.dr})`],
+    ['Λάθη', c.t.to, c.o.to], ['Φάουλ', c.t.pf, c.o.pf],
+  ] };
+}
+function renderTeams() {
+  const el = $('#teamTable'); if (!el) return;
+  const { c, rows } = teamRows(), g = S.game, better = (i, a, b) => '';
+  el.innerHTML = `<table><tr><th class="l"></th><th>${esc(TEAM)}</th><th>${esc(g.opp || 'Αντίπαλος')}</th></tr>` +
+    rows.map(r => r[0].startsWith('—') ? `<tr><td class="l" colspan="3" style="color:var(--accent2);font-weight:800;font-size:12px;padding-top:12px">${up(r[0].replace(/—/g, '').trim())}</td></tr>`
+      : `<tr><td class="l">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('') + '</table>';
+  $('#teamNote').innerHTML = c.full ? 'Κατοχές = προσπάθειες − επιθ. ριμπάουντ + λάθη + 0,44 × βολές (μέσος όρος των δύο ομάδων).'
+    : '⚠ Για τον αντίπαλο έχουν καταγραφεί μόνο εύστοχα. Για σωστά Ratings και Four Factors κατέγραψε και τα άστοχα, ριμπάουντ και λάθη του αντιπάλου από τη σειρά «Αντίπαλος» στον αγώνα.';
+}
+function teamAoa() { const { rows } = teamRows(); return [['', TEAM, S.game.opp || 'Αντίπαλος'], ...rows.map(r => r.map(String))]; }
+function oppRowHtml() {
+  const o = oppStats(), sh = (m, a) => `${m}/${a}`;
+  const cells = ['', esc(S.game.opp || 'Αντίπαλος') + ' <span class="muted small">(ομάδα)</span>', '', `<b>${o.pts}</b>`, sh(o['2m'], o['2a']), pctTxt(o['2m'], o['2a']),
+    sh(o['3m'], o['3a']), pctTxt(o['3m'], o['3a']), sh(o['1m'], o['1a']), pctTxt(o['1m'], o['1a']), o.or, o.dr, o.or + o.dr, '–', '–', '–', '–', o.to, o.pf, '–', '', ''];
+  return `<tr class="opprow">${cells.map((c, i) => `<td class="${i === 1 ? 'l' : ''}">${c}</td>`).join('')}</tr>`;
 }
 
 /* ---------- lineups ---------- */
@@ -945,31 +1200,37 @@ const lkey = ids => [...ids].sort().join(',');
 const byNum = (a, b) => (parseInt(a.num) || 999) - (parseInt(b.num) || 999);
 function lineups() {
   const g = S.game, L = {};
-  const get = k => L[k] = L[k] || { ids: k.split(','), sec: 0, pf: 0, pa: 0 };
+  const get = k => L[k] = L[k] || { ids: k.split(','), sec: 0, pf: 0, pa: 0, uP: 0, oP: 0, oX: 0 };
   Object.entries(g.lineSecs || {}).forEach(([k, s]) => { if (k) get(k).sec += s; });
   for (const e of g.events) {
     const k = lkey(e.on || []); if (!k) continue;
-    if (e.k === 'opp') get(k).pa += e.pts;
-    else if (SHOTS.includes(e.k) && e.k[1] === 'm') get(k).pf += +e.k[0];
+    const l = get(k);
+    if (e.k === 'opp') { l.pa += e.pts; l.oP += e.pts === 1 ? 0.44 : 1; }
+    else if (isOpp(e)) { l.oX++; l.oP += { opx1: 0.44, opx2: 1, opx3: 1, opto: 1, opor: -1 }[e.k] || 0; }
+    else {
+      if (SHOTS.includes(e.k) && e.k[1] === 'm') l.pf += +e.k[0];
+      l.uP += { '2m': 1, '2x': 1, '3m': 1, '3x': 1, '1m': 0.44, '1x': 0.44, to: 1, or: -1 }[e.k] || 0;
+    }
   }
   return Object.values(L).filter(l => l.sec >= 1 || l.pf || l.pa)
-    .map(l => ({ ...l, pm: l.pf - l.pa, players: l.ids.map(player).filter(Boolean).sort(byNum) }))
+    .map(l => { const P = l.oX ? (l.uP + l.oP) / 2 : l.uP; return { ...l, P, net: P >= 5 ? (l.pf - l.pa) / P * 100 : null, pm: l.pf - l.pa, players: l.ids.map(player).filter(Boolean).sort(byNum) }; })
     .sort((a, b) => b.sec - a.sec || b.pm - a.pm);
 }
 function renderLineups() {
   const L = lineups();
   if (!L.length) { $('#lineTable').innerHTML = '<div class="muted small">Δεν υπάρχουν ακόμα δεδομένα. Βάλε πεντάδα με «Αλλαγές» και ξεκίνα το ρολόι.</div>'; return; }
   const best = Math.max(...L.filter(l => l.sec >= 60).map(l => l.pm), -Infinity);
-  $('#lineTable').innerHTML = `<table><tr><th class="l">Σχήμα</th><th>Λεπτά</th><th>Υπέρ</th><th>Κατά</th><th>+/-</th></tr>` +
+  $('#lineTable').innerHTML = `<table><tr><th class="l">Σχήμα</th><th>Λεπτά</th><th>Υπέρ</th><th>Κατά</th><th>+/-</th><th>Κατοχές</th><th>Net/100</th></tr>` +
     L.map(l => `<tr><td class="l"><span class="lnum">${l.players.map(p => '#' + esc(p.num)).join(' ')}</span>${l.players.length !== 5 ? ` <span class="muted small">(${l.players.length} παίκτες)</span>` : ''}
       <span class="lnm">${l.players.map(p => esc(p.last)).join(' · ')}</span></td>
       <td>${fmtMin(l.sec)}</td><td>${l.pf}</td><td>${l.pa}</td>
-      <td style="font-weight:800;color:${l.pm > 0 ? 'var(--good)' : l.pm < 0 ? '#ff8d90' : 'inherit'}">${signed(l.pm)}${l.pm === best && l.pm > 0 ? ' ⭐' : ''}</td></tr>`).join('') + '</table>';
+      <td style="font-weight:800;color:${l.pm > 0 ? 'var(--good)' : l.pm < 0 ? '#ff8d90' : 'inherit'}">${signed(l.pm)}${l.pm === best && l.pm > 0 ? ' ⭐' : ''}</td>
+      <td>${f1(l.P)}</td><td>${l.net == null ? '–' : sgn1(l.net)}</td></tr>`).join('') + '</table>';
 }
 function lineAoa() {
-  return [['Αριθμοί', 'Παίκτες', 'Λεπτά', 'Πόντοι υπέρ', 'Πόντοι κατά', '+/-'],
+  return [['Αριθμοί', 'Παίκτες', 'Λεπτά', 'Πόντοι υπέρ', 'Πόντοι κατά', '+/-', 'Κατοχές', 'Net/100'],
     ...lineups().map(l => [l.players.map(p => '#' + p.num).join(' '), l.players.map(p => `${p.last} ${p.first}`).join(', '),
-      Math.round(l.sec / 6) / 10, l.pf, l.pa, l.pm])];
+      Math.round(l.sec / 6) / 10, l.pf, l.pa, l.pm, Math.round(l.P * 10) / 10, l.net == null ? '' : Math.round(l.net * 10) / 10])];
 }
 
 /* ---------- player view ---------- */
@@ -977,7 +1238,6 @@ let pvId = null, pvTransp = true;
 const FORMATS = {
   mvp:   { l: 'MVP · Post',  d: '1080×1350', w: 1080, h: 1350 },
   mvpstory: { l: 'MVP · Story', d: '1080×1920', w: 1080, h: 1920 },
-  card:  { l: 'Καρτέλα',     d: '1600×900',  w: 1600, h: 900 },
 };
 document.addEventListener('click', e => {
   const r = e.target.closest('tr.prow[data-pid]'); if (r) openPlayer(r.dataset.pid);
@@ -1018,7 +1278,10 @@ function renderPV() {
       ${it('Κλεψίματα', s.st)}${it('Κοψίματα', s.bl)}${it('Λάθη', s.to)}
       ${it('Φάουλ', s.pf)}${it('Κερδ. φάουλ', s.fd)}${it('Κοψ. δέχτηκε', s.ba)}
     </div>
-    <h3>📸 Εικόνες για κοινοποίηση</h3>
+    <h3>📸 Εικόνα MVP</h3>
+    ${S.game.mvp !== pvId ? `<div class="chips"><label class="chip mvp"><input type="checkbox" data-mvp>⭐ MVP αγώνα</label></div>
+    <p class="muted small" id="mvpHint" style="margin:8px 0 0">${mvpHintHtml()}</p>
+    <p class="muted small" style="margin:6px 0 0">Εικόνα για κοινοποίηση βγαίνει μόνο για τον MVP. Τσέκαρε «MVP αγώνα» για να τη φτιάξεις.</p>` : `
     <div class="optlbl">Φωτογραφία παίκτη</div>
     <div id="pvPhoto" style="margin-bottom:12px">${photoCtlHtml(PHOTOS[pvId], pvId)}</div>
     <div class="optlbl">Τι θα δείχνουν οι εικόνες</div>
@@ -1032,17 +1295,18 @@ function renderPV() {
       <label class="chip mvp ${S.game.mvp === pvId ? 'on' : ''}"><input type="checkbox" data-mvp ${S.game.mvp === pvId ? 'checked' : ''}>⭐ MVP αγώνα</label>
       <label class="chip ${imgOpts().logo ? 'on' : ''}"><input type="checkbox" data-opt="logo" ${imgOpts().logo ? 'checked' : ''}>Λογότυπο</label>
       <label class="chip ${imgOpts().score ? 'on' : ''}"><input type="checkbox" data-opt="score" ${imgOpts().score ? 'checked' : ''}>Σκορ & ημερομηνία</label>
-      <label class="chip ${imgOpts().sponsor ? 'on' : ''}"><input type="checkbox" data-opt="sponsor" ${imgOpts().sponsor ? 'checked' : ''}>Powered by Symetriko (MVP)</label>
-      <label class="chip ${imgOpts().mvpNum ? 'on' : ''}"><input type="checkbox" data-opt="mvpNum" ${imgOpts().mvpNum ? 'checked' : ''}>Αριθμός φανέλας (MVP)</label>
+      <label class="chip ${imgOpts().sponsor ? 'on' : ''}"><input type="checkbox" data-opt="sponsor" ${imgOpts().sponsor ? 'checked' : ''}>Powered by Symetriko</label>
+      <label class="chip ${imgOpts().mvpNum ? 'on' : ''}"><input type="checkbox" data-opt="mvpNum" ${imgOpts().mvpNum ? 'checked' : ''}>Αριθμός φανέλας</label>
       <label class="chip ${pvTransp ? 'on' : ''}"><input type="checkbox" id="pvTr" ${pvTransp ? 'checked' : ''}>Διάφανο κενό για φωτογραφία</label>
     </div>
     <p class="muted small" id="mvpHint" style="margin:8px 0 0">${mvpHintHtml()}</p>
     ${S.game.mvp === pvId ? `<label class="f" style="margin-top:12px;max-width:420px">Τίτλος στην εικόνα MVP (γράψε ό,τι θέλεις)<input id="mvpTitle" value="${esc(imgOpts().mvpTitle)}" placeholder="MVP OF THE GAME" maxlength="40"></label>` : ''}
     <p class="muted small" style="margin:6px 0 0">Με το διάφανο κενό, βάζεις τη φωτογραφία του παίκτη σε ένα στρώμα <b>πίσω</b> από την εικόνα (π.χ. στο Canva ή σε άλλη εφαρμογή επεξεργασίας) και φαίνεται μέσα από το κενό. Το καρό μοτίβο στην προεπισκόπηση δείχνει το διάφανο σημείο.</p>
-    <div class="pimgs">${Object.entries(FORMATS).filter(([k]) => !k.startsWith('mvp') || S.game.mvp === pvId).map(([k, f]) => `
+    <div class="pimgs">${Object.entries(FORMATS).map(([k, f]) => `
       <div class="pimg"><div class="pthumb ${k}"><canvas data-f="${k}" data-pkey="${k}" data-phid="__pv" aria-label="${f.l}"></canvas></div>
         <div class="row" style="justify-content:space-between;gap:6px"><div><b>${f.l}</b><div class="muted small">${f.d} · PNG</div></div>
-        <button class="btn primary" data-dl="${k}">⬇ Λήψη</button></div></div>`).join('')}</div>`;
+        <button class="btn primary" data-dl="${k}">⬇ Λήψη</button></div></div>`).join('')}</div>`}`;
+  if (!$('#pvTr')) return;
   $('#pvTr').onchange = e => { pvTransp = e.target.checked; drawThumbs(); };
   drawThumbs();
 }
@@ -1301,7 +1565,7 @@ function imgItems(d) {
 // make sure the embedded poster font is ready before drawing, then refresh previews
 const posterFontReady = (document.fonts && document.fonts.load
   ? Promise.all(['900', '600', 'italic 800'].map(w => document.fonts.load(`${w} 40px HMTYPoster`, 'AΩ'))).catch(() => {})
-  : Promise.resolve()).then(() => { if (typeof view !== 'undefined' && view === 'box') renderScoreImg(); if (pvId) drawThumbs(); });
+  : Promise.resolve()).then(() => { if (typeof view !== 'undefined' && view === 'box') renderScoreImg(); if (typeof view !== 'undefined' && view === 'roster') renderGameday(); if (pvId) drawThumbs(); });
 function canvasKit(W, H) {
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
@@ -1328,9 +1592,10 @@ const WM_RATIO = 184 / 36;
 // "POWERED BY" over [symbol][wordmark], label starting where the symbol starts; y = top of the block
 function sponsorBlock(k, x, y, h, align) {
   const gap = h * 0.18, w = h + gap + h * 0.42 * WM_RATIO, x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
-  k.T('POWERED BY', x0 + h * 0.06, y + 12, { w: 800, px: 15, color: '#e6b8ee', ls: 3 });
-  sponsorRow(k, x0, y + 20, h, 'left');
-  return { w, h: h + 20 };
+  const lp = Math.round(h * 0.23);
+  k.T('POWERED BY', x0 + h * 0.06, y + h * 0.18, { w: 800, px: lp, color: '#e6b8ee', ls: lp * 0.2 });
+  sponsorRow(k, x0, y + h * 0.3, h, 'left');
+  return { w, h: h * 1.3 };
 }
 function sponsorRow(k, x, y, h, align) {
   const { c } = k, gap = h * 0.18, wmH = h * 0.42, wmW = wmH * WM_RATIO;
@@ -1448,7 +1713,7 @@ function refreshPhotoUI(id) {
   if (id === '__score') { $('#scPhoto').innerHTML = photoCtlHtml(SC_PHOTO, '__score'); renderScoreImg(); }
   else if (pvId === id) { $('#pvPhoto').innerHTML = photoCtlHtml(PHOTOS[id], id); drawThumbs(); }
 }
-function sideFrame(k, top, transparent, strip = POSTER.STRIP, photo = null, photoKey = '') {
+function sideFrame(k, top, transparent, strip = POSTER.STRIP, photo = null, photoKey = '', blank = false) {
   const { c, cv, T } = k, W = cv.width, H = cv.height, PW = POSTER.PW, SB = H - strip;
   const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2e1436'); bg.addColorStop(1, '#13071a');
   c.fillStyle = bg; c.fillRect(0, 0, W, H);
@@ -1467,7 +1732,21 @@ function sideFrame(k, top, transparent, strip = POSTER.STRIP, photo = null, phot
   c.restore();
   // photo window
   const PX = PW, PY = top, PWd = W - PW, PH = SB - top;
-  if (photo) { c.save(); c.beginPath(); c.rect(PX, PY, PWd, PH); c.clip(); drawCover(c, photo, PX, PY, PWd, PH, photoKey); c.restore(); }
+  if (blank) {
+    // designed background instead of a photo: glow, diagonal light bands, big faint ball lines
+    c.save(); c.beginPath(); c.rect(PX, PY, PWd, PH); c.clip();
+    const gl2 = c.createRadialGradient(PX + PWd * .5, PY + PH * .42, 20, PX + PWd * .5, PY + PH * .42, PWd * .9);
+    gl2.addColorStop(0, 'rgba(161,63,167,.55)'); gl2.addColorStop(1, 'rgba(161,63,167,0)'); c.fillStyle = gl2; c.fillRect(PX, PY, PWd, PH);
+    c.globalAlpha = .06; c.fillStyle = '#e6b8ee';
+    for (let i = 0; i < 5; i++) { const x0 = PX + PWd * (0.05 + i * .22); c.beginPath(); c.moveTo(x0, PY + PH); c.lineTo(x0 + 70, PY + PH); c.lineTo(x0 + 70 + PH * .55, PY); c.lineTo(x0 + PH * .55, PY); c.fill(); }
+    c.globalAlpha = .07; c.strokeStyle = '#fff'; c.lineWidth = 6; const bx = PX + PWd * .5, by = PY + PH * .42, br = PWd * .62;
+    c.beginPath(); c.arc(bx, by, br, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.moveTo(bx - br, by); c.lineTo(bx + br, by); c.moveTo(bx, by - br); c.lineTo(bx, by + br); c.stroke();
+    c.beginPath(); c.ellipse(bx - br * .95, by, br * .55, br * .95, 0, -Math.PI / 2, Math.PI / 2); c.stroke();
+    c.beginPath(); c.ellipse(bx + br * .95, by, br * .55, br * .95, 0, Math.PI / 2, Math.PI * 1.5); c.stroke();
+    c.restore();
+  }
+  else if (photo) { c.save(); c.beginPath(); c.rect(PX, PY, PWd, PH); c.clip(); drawCover(c, photo, PX, PY, PWd, PH, photoKey); c.restore(); }
   else if (transparent) { c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fillRect(PX, PY, PWd, PH); c.restore(); }
   else {
     const cx = PX + PWd / 2, cy = PY + PH * 0.36, r = PWd * 0.16;
@@ -1542,7 +1821,7 @@ const initials = n => up(n || '').split(/\s+/).filter(Boolean).map(w => w[0]).jo
 let OPP_IMG = null;
 function oppImg() {
   const src = (S.oppLogos || {})[oppKey()]; if (!src) return null;
-  if (!OPP_IMG || OPP_IMG._src !== src) { OPP_IMG = new Image(); OPP_IMG._src = src; OPP_IMG.onload = () => { if (view === 'box') renderScoreImg(); }; OPP_IMG.src = src; }
+  if (!OPP_IMG || OPP_IMG._src !== src) { OPP_IMG = new Image(); OPP_IMG._src = src; OPP_IMG.onload = () => { if (view === 'box') renderScoreImg(); if (view === 'roster') renderGameday(); }; OPP_IMG.src = src; }
   return OPP_IMG.complete && OPP_IMG.naturalWidth ? OPP_IMG : null;
 }
 function periodLabel() {
@@ -1585,7 +1864,7 @@ function drawScore(transparent, story = false) {
   return k.cv;
 }
 // score image UI (box score tab)
-SPONSOR.onload = SPONSOR_WM.onload = () => { if (view === 'box') renderScoreImg(); if (pvId) drawThumbs(); };
+SPONSOR.onload = SPONSOR_WM.onload = () => { if (view === 'box') renderScoreImg(); if (view === 'roster') renderGameday(); if (pvId) drawThumbs(); };
 function renderScoreImg() {
   const img = $('#scImg'); if (!img) return;
   if (!$('#scPhoto').innerHTML) $('#scPhoto').innerHTML = photoCtlHtml(SC_PHOTO, '__score');
@@ -1613,12 +1892,202 @@ $('#oppLogoIn').onchange = e => {
     cv.width = Math.round(im.naturalWidth * s); cv.height = Math.round(im.naturalHeight * s);
     cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
     S.oppLogos = S.oppLogos || {}; S.oppLogos[oppKey()] = cv.toDataURL('image/png');
-    save(true); renderScoreImg(); toast('✓ Λογότυπο αντιπάλου');
+    save(true); renderScoreImg(); renderGameday(); toast('✓ Λογότυπο αντιπάλου');
   };
   im.onerror = () => { URL.revokeObjectURL(url); toast('⚠ Δεν διαβάστηκε η εικόνα'); };
   im.src = url;
 };
 $('#oppLogoDel').onclick = () => { if (S.oppLogos) delete S.oppLogos[oppKey()]; save(true); renderScoreImg(); };
+
+/* ---------- GAMEDAY image (no photo): side panel with day/date/time, matchup + venue on the right ---------- */
+const WD_EN = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+const MO_EN = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+function gdOpts() {
+  S.gd = S.gd || {};
+  const d = S.gd;
+  if (!d.date) d.date = S.game.date || today();
+  if (d.time === undefined) d.time = '19:00';
+  if (d.venue === undefined) d.venue = '';
+  if (d.city === undefined) d.city = '';
+  if (d.title === undefined) d.title = 'GAMEDAY';
+  if (!d.style) d.style = 'side';
+  return d;
+}
+function drawPin(c, x, y, s, col) { // map pin, tip at (x, y)
+  c.save(); c.fillStyle = col; c.beginPath();
+  c.moveTo(x, y); c.bezierCurveTo(x - s * .9, y - s * 1.0, x - s * .62, y - s * 1.75, x, y - s * 1.78);
+  c.bezierCurveTo(x + s * .62, y - s * 1.75, x + s * .9, y - s * 1.0, x, y); c.fill();
+  c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(x, y - s * 1.18, s * .26, 0, Math.PI * 2); c.fill(); c.restore();
+}
+/* GAMEDAY, design 2: diagonal split, teams face to face, big VS in the middle */
+function drawGamedaySplit(story = false) {
+  const g = S.game, d = gdOpts(), o = imgOpts();
+  const W = 1080, H = story ? 1920 : 1350, k = canvasKit(W, H), { c, T } = k;
+  const STRIP = story ? 200 : POSTER.STRIP, SB = H - STRIP;
+  // diagonal through the VS point
+  const VX = W / 2, VY = story ? 900 : 560;
+  const line = story ? (x => VY + (VX - x) * 0.22) : (y => VX + (VY - y) * 0.18); // story: y(x), post: x(y)
+  // dark base
+  const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#24102a'); bg.addColorStop(1, '#0b050d'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  // purple side
+  c.save(); c.beginPath();
+  if (story) { c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, line(W)); c.lineTo(0, line(0)); }
+  else { c.moveTo(0, 0); c.lineTo(line(0), 0); c.lineTo(line(SB), SB); c.lineTo(0, SB); }
+  c.closePath(); c.clip();
+  const pg = c.createLinearGradient(0, 0, W * .6, H * .7); pg.addColorStop(0, '#8a1a90'); pg.addColorStop(.6, '#570359'); pg.addColorStop(1, '#33063a');
+  c.fillStyle = pg; c.fillRect(0, 0, W, H);
+  c.globalAlpha = .14; c.strokeStyle = '#fff'; c.lineWidth = 1.3;
+  for (let y = 48; y < H; y += 48) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  for (let x = 24; x < W; x += 48) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+  c.restore();
+  // faint ball lines over everything
+  c.save(); c.globalAlpha = .06; c.strokeStyle = '#fff'; c.lineWidth = 6; const br = W * .48;
+  c.beginPath(); c.arc(VX, VY, br, 0, Math.PI * 2); c.stroke();
+  c.beginPath(); c.moveTo(VX - br, VY); c.lineTo(VX + br, VY); c.moveTo(VX, VY - br); c.lineTo(VX, VY + br); c.stroke();
+  c.restore();
+  // divider
+  c.save(); c.strokeStyle = '#e6b8ee'; c.lineWidth = 5; c.beginPath();
+  if (story) { c.moveTo(0, line(0)); c.lineTo(W, line(W)); } else { c.moveTo(line(0), 0); c.lineTo(line(SB), SB); }
+  c.stroke(); c.restore();
+
+  // sponsor + title
+  const topY = story ? 200 : 26;
+  if (o.sponsor) sponsorBlock(k, W / 2, topY, 112, 'center');
+  const title = up(d.title).trim() || 'GAMEDAY';
+  T(title, W / 2, topY + (o.sponsor ? 282 : 130), { w: 900, px: story ? 132 : 118, align: 'center', ls: 4, shadow: true, maxW: W - 120 });
+
+  // teams
+  const ours = { name: TEAM, img: LOGO.complete && LOGO.naturalWidth ? LOGO : null, tag: 'HMTY', us: true };
+  const opp = { name: g.opp || 'OPPONENT', img: oppImg(), tag: initials(g.opp || 'OPP') };
+  const [A, B] = g.home ? [ours, opp] : [opp, ours];
+  const LS = story ? 240 : 280;
+  const team = (t, cx, cy, nameY, maxW) => {
+    if (t.us || o.scOppLogo) {
+      if (t.img) drawContain(c, t.img, cx, cy, LS);
+      else {
+        c.beginPath(); c.arc(cx, cy, LS * .45, 0, Math.PI * 2); c.fillStyle = '#1b0b21'; c.fill(); c.lineWidth = 5; c.strokeStyle = '#e6b8ee'; c.stroke();
+        T(t.tag, cx, cy + LS * .12, { w: 900, px: LS * .32, align: 'center', maxW: LS * .78 });
+      }
+      T(up(t.name), cx, nameY, { w: 900, px: 36, align: 'center', ls: 1, maxW, shadow: true });
+    } else T(up(t.name), cx, cy + 20, { w: 900, px: 56, align: 'center', ls: 1, maxW, shadow: true });
+  };
+  if (story) { team(A, W / 2, 642, 642 + LS / 2 + 48, W - 160); team(B, W / 2, 1120, 1120 + LS / 2 + 54, W - 160); }
+  else { team(A, W * .25, VY, VY + LS / 2 + 54, W * .44); team(B, W * .75, VY, VY + LS / 2 + 54, W * .44); }
+  // VS badge
+  c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 24; c.beginPath(); c.arc(VX, VY, 74, 0, Math.PI * 2);
+  const vg = c.createLinearGradient(VX, VY - 74, VX, VY + 74); vg.addColorStop(0, '#f3d7f7'); vg.addColorStop(1, '#d59ade'); c.fillStyle = vg; c.fill(); c.restore();
+  c.lineWidth = 4; c.strokeStyle = '#fff'; c.beginPath(); c.arc(VX, VY, 74, 0, Math.PI * 2); c.stroke();
+  T('VS', VX, VY + 24, { w: 900, px: 66, align: 'center', color: '#3a0a3d' });
+
+  // info: date · tip-off · venue
+  const m = String(d.date || '').match(/^(\d{4})-(\d{2})-(\d{2})$/), dt = m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  const iy = story ? 1392 : 940;
+  if (dt) T(`${WD_EN[dt.getDay()]} · ${dt.getDate()} ${MO_EN[dt.getMonth()]}`, W / 2, iy, { w: 900, px: 44, align: 'center', ls: 2, maxW: W - 120, shadow: true });
+  T('TIP-OFF', W / 2, iy + 62, { w: 800, px: 28, align: 'center', italic: true, color: '#e6b8ee', ls: 4 });
+  T(d.time || '--:--', W / 2, iy + 168, { w: 900, px: 110, align: 'center', shadow: true });
+  if (d.venue || d.city) {
+    const vy = iy + (story ? 236 : 236);
+    if (d.venue) {
+      c.font = `900 40px ${k.F}`; const vw = Math.min(c.measureText(up(d.venue)).width, W - 200), px0 = W / 2 - (vw + 48) / 2;
+      drawPin(c, px0 + 15, vy + 2, 24, '#e6b8ee'); T(up(d.venue), px0 + 48, vy, { w: 900, px: 40, maxW: W - 200, shadow: true });
+    }
+    if (d.city) T(up(d.city), W / 2, vy + (d.venue ? 42 : 0), { w: 600, px: 24, align: 'center', color: '#f0d4f4', ls: 3, maxW: W - 120 });
+  }
+  // bottom strip
+  c.fillStyle = '#2a0630'; c.fillRect(0, SB, W, H - SB); c.fillStyle = '#e6b8ee'; c.fillRect(0, SB, W, 3);
+  c.save(); c.beginPath(); c.rect(0, SB + 3, W, H - SB - 3); c.clip();
+  T('HMTY BC  ·  HMTY BC  ·  HMTY BC  ·  HMTY BC', -10, STRIP > 100 ? SB + STRIP * .72 : H + 20, { w: 900, px: STRIP > 100 ? 150 : 70, color: 'rgba(230,184,238,.16)', ls: 4 });
+  c.restore();
+  return k.cv;
+}
+
+function drawGameday(story = false) {
+  if (gdOpts().style === 'split') return drawGamedaySplit(story);
+  const g = S.game, d = gdOpts(), o = imgOpts();
+  const k = canvasKit(1080, story ? 1920 : 1350), { c, T } = k, HD = story ? 330 : 124, TB = story ? 290 : 84;
+  const { W, PW, SB } = sideFrame(k, HD, false, story ? 200 : POSTER.STRIP, null, '', true);
+  // header
+  const hg = c.createLinearGradient(0, 0, W, 0); hg.addColorStop(0, '#7a1580'); hg.addColorStop(.5, '#570359'); hg.addColorStop(1, '#2c0730');
+  c.fillStyle = hg; c.fillRect(0, 0, W, HD); c.fillStyle = '#e6b8ee'; c.fillRect(0, HD - 3, W, 3);
+  const title = up(d.title).trim() || 'GAMEDAY', sp = title.indexOf(' ');
+  const w1 = sp < 0 ? title : title.slice(0, sp), w2 = sp < 0 ? '' : title.slice(sp + 1), maxT = o.sponsor ? W - 40 - 300 : W - 80;
+  let tpx = 64; const tw = () => { c.font = `900 ${tpx}px ${k.F}`; const a = c.measureText(w1 + ' ').width; c.font = `600 ${tpx}px ${k.F}`; return a + c.measureText(w2).width; };
+  while (tpx > 20 && tw() > maxT) tpx--;
+  const a1 = T(w1 + (w2 ? ' ' : ''), 40, TB, { w: 900, px: tpx });
+  if (w2) T(w2, 40 + a1, TB, { w: 600, px: tpx });
+  if (o.sponsor) sponsorBlock(k, W - 36, TB - 21 - 45, 66, 'right');
+
+  // side panel: weekday / day / month / tip-off time
+  const m = String(d.date || '').match(/^(\d{4})-(\d{2})-(\d{2})$/), dt = m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  const cx = PW / 2, ph = SB - HD, f = ph / 1180, Y = v => HD + v * f;
+  if (dt) {
+    T(WD_EN[dt.getDay()], cx, Y(110), { w: 800, px: 34, color: '#e6b8ee', align: 'center', italic: true, ls: 2, maxW: PW - 30 });
+    T(String(dt.getDate()), cx, Y(330), { w: 900, px: story ? 230 : 210, align: 'center', shadow: true, maxW: PW - 30 });
+    T(MO_EN[dt.getMonth()], cx, Y(400), { w: 900, px: 40, align: 'center', ls: 3, maxW: PW - 30 });
+    T(String(dt.getFullYear()), cx, Y(448), { w: 600, px: 26, color: '#e6b8ee', align: 'center', ls: 4 });
+  }
+  c.fillStyle = 'rgba(230,184,238,.45)'; c.fillRect(50, Y(510), PW - 100, 3);
+  T('TIP-OFF', cx, Y(590), { w: 800, px: 32, color: '#e6b8ee', align: 'center', italic: true, ls: 3 });
+  T(d.time || '--:--', cx, Y(700), { w: 900, px: 104, align: 'center', shadow: true, maxW: PW - 30 });
+  c.fillStyle = 'rgba(230,184,238,.45)'; c.fillRect(50, Y(770), PW - 100, 3);
+  T(g.home ? 'HOME GAME' : 'AWAY GAME', cx, Y(840), { w: 800, px: 26, align: 'center', ls: 3, color: '#f0d4f4' });
+
+  // right side: home on top, VS, away below, then the venue
+  const RX = PW, RW = W - PW, rcx = RX + RW / 2;
+  const ours = { name: TEAM, img: LOGO.complete && LOGO.naturalWidth ? LOGO : null, tag: 'HMTY', us: true };
+  const opp = { name: g.opp || 'OPPONENT', img: oppImg(), tag: initials(g.opp || 'OPP') };
+  const [A, B] = g.home ? [ours, opp] : [opp, ours];
+  const LS = story ? 300 : 250;
+  const team = (t, cy, nameY) => {
+    const showLogo = t.us || o.scOppLogo;
+    if (showLogo) {
+      if (t.img) drawContain(c, t.img, rcx, cy, LS);
+      else {
+        c.beginPath(); c.arc(rcx, cy, LS * .47, 0, Math.PI * 2); c.fillStyle = '#1b0b21'; c.fill(); c.lineWidth = 5; c.strokeStyle = '#e6b8ee'; c.stroke();
+        T(t.tag, rcx, cy + LS * .13, { w: 900, px: LS * .34, align: 'center', maxW: LS * .8 });
+      }
+      T(up(t.name), rcx, nameY, { w: 900, px: 40, align: 'center', ls: 1, maxW: RW - 80, shadow: true });
+    } else T(up(t.name), rcx, cy + 22, { w: 900, px: 62, align: 'center', ls: 1, maxW: RW - 80, shadow: true });
+  };
+  team(A, Y(205), Y(205) + LS / 2 + 62);
+  // VS with lines
+  const vy = Y(530);
+  c.fillStyle = 'rgba(230,184,238,.5)'; c.fillRect(RX + 70, vy - 26, RW / 2 - 150, 3); c.fillRect(rcx + 80, vy - 26, RW / 2 - 150, 3);
+  T('VS', rcx, vy, { w: 900, px: 76, align: 'center', color: '#e6b8ee', ls: 2 });
+  team(B, Y(770), Y(770) + LS / 2 + 62);
+  // venue
+  if (d.venue || d.city) {
+    const vb = SB - 70 * f;
+    const ly = d.city ? vb - 52 : vb;
+    c.font = `900 44px ${k.F}`; const vw = Math.min(c.measureText(up(d.venue)).width, RW - 160);
+    const px0 = rcx - (vw + 50) / 2;
+    if (d.venue) { drawPin(c, px0 + 16, ly + 2, 26, '#e6b8ee'); T(up(d.venue), px0 + 50, ly, { w: 900, px: 44, maxW: RW - 160, shadow: true }); }
+    if (d.city) T(up(d.city), rcx, vb, { w: 600, px: 26, align: 'center', color: '#f0d4f4', ls: 3, maxW: RW - 80 });
+  }
+  return k.cv;
+}
+function renderGameday() {
+  const a = $('#gdImg'); if (!a) return;
+  const d = gdOpts();
+  for (const [id, key] of [['#gdDate', 'date'], ['#gdTime', 'time'], ['#gdVenue', 'venue'], ['#gdCity', 'city'], ['#gdTitle', 'title']]) {
+    const el = $(id); if (document.activeElement !== el) el.value = d[key] || '';
+  }
+  document.querySelectorAll('[data-gd]').forEach(i => { i.checked = !!imgOpts()[i.dataset.gd]; i.closest('.chip').classList.toggle('on', i.checked); });
+  document.querySelectorAll('input[name=gdStyle]').forEach(i => { i.checked = i.value === d.style; i.closest('.chip').classList.toggle('on', i.checked); });
+  const has = !!(S.oppLogos || {})[oppKey()];
+  $('#gdOppLogoDel').classList.toggle('hidden', !has);
+  $('#gdOppLogoMsg').textContent = has ? `Αποθηκευμένο για «${S.game.opp || 'Αντίπαλος'}» (ίδιο με την εικόνα σκορ).` : 'Αν δεν ανεβάσεις, μπαίνουν τα αρχικά του αντιπάλου σε κύκλο.';
+  paintCanvas(a, drawGameday()); paintCanvas($('#gdImgS'), drawGameday(true));
+}
+let gdT = null;
+[['#gdDate', 'date'], ['#gdTime', 'time'], ['#gdVenue', 'venue'], ['#gdCity', 'city'], ['#gdTitle', 'title']].forEach(([id, key]) =>
+  $(id).addEventListener('input', e => { gdOpts()[key] = e.target.value; save(); clearTimeout(gdT); gdT = setTimeout(renderGameday, 150); }));
+document.querySelectorAll('[data-gd]').forEach(i => i.onchange = () => { imgOpts()[i.dataset.gd] = i.checked; save(); renderGameday(); });
+document.querySelectorAll('input[name=gdStyle]').forEach(i => i.onchange = () => { gdOpts().style = i.value; save(); renderGameday(); });
+$('#gdDl').onclick = () => savePng(drawGameday(), `HMTY_gameday_${safeName(gdOpts().date)}.png`);
+$('#gdDlS').onclick = () => savePng(drawGameday(true), `HMTY_gameday_${safeName(gdOpts().date)}_story.png`);
+$('#gdOppLogoIn').onchange = e => $('#oppLogoIn').onchange(e);
+$('#gdOppLogoDel').onclick = () => { if (S.oppLogos) delete S.oppLogos[oppKey()]; save(true); renderGameday(); renderScoreImg(); };
 
 /* ---------- views ---------- */
 function setView(v) {
